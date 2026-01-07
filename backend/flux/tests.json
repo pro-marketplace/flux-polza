@@ -1,0 +1,54 @@
+{
+  "tests": [
+    {
+      "name": "Get models list",
+      "method": "GET",
+      "path": "/?action=models",
+      "expectedStatus": 200,
+      "expectedBody": {
+        "success": true,
+        "models": "array",
+        "provider": "polza.ai"
+      },
+      "bodyMatcher": "partial"
+    },
+    {
+      "name": "Generate requires prompt",
+      "method": "POST",
+      "path": "/?action=generate",
+      "body": {},
+      "expectedStatus": 400,
+      "expectedBody": {
+        "error": "prompt is required"
+      }
+    },
+    {
+      "name": "Status requires requestId",
+      "method": "POST",
+      "path": "/?action=status",
+      "body": {},
+      "expectedStatus": 400,
+      "expectedBody": {
+        "error": "requestId is required"
+      }
+    },
+    {
+      "name": "Invalid action returns error",
+      "method": "GET",
+      "path": "/?action=invalid",
+      "expectedStatus": 400,
+      "expectedBody": {
+        "error": "Unknown action: invalid"
+      }
+    },
+    {
+      "name": "Missing action returns error",
+      "method": "GET",
+      "path": "/",
+      "expectedStatus": 400,
+      "expectedBody": {
+        "error": "action parameter is required"
+      }
+    }
+  ]
+}
